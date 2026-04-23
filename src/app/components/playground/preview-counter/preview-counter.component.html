@@ -1,0 +1,12 @@
+<h1
+  [ngClass]="{
+    'text-success': counterService.counter < 5,
+    'text-warning': counterService.counter < 8 && counterService.counter >= 5,
+    'text-danger': counterService.counter <= 10 && counterService.counter >= 8,
+  }"
+  [ngStyle]="{
+    marginBottom: counterService.counter > 5 ? '20px' : '40px',
+  }"
+>
+  {{ counterService.counter }}
+</h1>

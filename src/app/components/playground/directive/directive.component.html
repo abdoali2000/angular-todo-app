@@ -1,0 +1,60 @@
+<!-- Old Approach -->
+<!-- <div class="d-flex flex-column align-items-center mt-5">
+  <h1>{{ counter }}</h1>
+
+  <div class="d-flex gap-2">
+    <button class="btn btn-success" (click)="onIncrement()">+</button>
+    <button class="btn btn-danger" (click)="onDecrement()">-</button>
+    <button class="btn btn-dark" (click)="onLog()">Log</button>
+  </div>
+
+  <p class="text-danger fw-bold" *ngIf="counter === 10">You have reached the max num</p>
+</div>
+
+<div class="d-flex flex-column border border-1 m-4 p-4 rounded" *ngIf="logs.length">
+  <ng-container *ngIf="counter !== 10">
+    <p class="text-dark fst-italic fw-lighter" *ngFor="let log of logs">
+      {{ log.counter }} Logged in: {{ log.date }}
+    </p>
+  </ng-container>
+</div>
+
+<ng-container [ngSwitch]="counter">
+  <p *ngSwitchCase="1">Hello</p>
+  <p *ngSwitchCase="3">Hi</p>
+  <p *ngSwitchDefault>Hola</p>
+</ng-container> -->
+
+<!-- Modern Approach -->
+<!-- Angular control flow -->
+
+<div class="d-flex flex-column align-items-center mt-5">
+  <app-preview-counter />
+  <div class="d-flex gap-2">
+    <button class="btn btn-success" (click)="counterService.onIncrement()">+</button>
+    <button class="btn btn-danger" (click)="counterService.onDecrement()">-</button>
+    <button class="btn btn-dark" (click)="counterService.onLog()">Log</button>
+  </div>
+
+  @if (counterService.counter === 10) {
+    <p class="text-danger fw-bold">You have reached the max num</p>
+  }
+</div>
+
+<div class="d-flex flex-column border border-1 m-4 p-4 rounded" *ngIf="counterService.logs.length">
+  @for (log of counterService.logs; track log) {
+    <p class="fst-italic fw-lighter" appHighlight>{{ log.counter }} Logged in: {{ log.date }}</p>
+  }
+</div>
+
+@switch (counterService.counter) {
+  @case (1) {
+    <p>Hello</p>
+  }
+  @case (2) {
+    <p>Hi</p>
+  }
+  @default {
+    <p>Hola</p>
+  }
+}

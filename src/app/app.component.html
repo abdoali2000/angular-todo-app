@@ -1,0 +1,11 @@
+<app-header />
+<main class="flex-fill p-4">
+  @if (TodoListService.isLoading) {
+    Loading ...
+  } @else {
+    <router-outlet />
+  }
+</main>
+<app-footer />
+
+<!-- <app-playground /> -->

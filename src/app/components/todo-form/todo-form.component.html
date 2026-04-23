@@ -1,0 +1,77 @@
+<form class="d-flex flex-column align-items-center gap-2" [formGroup]="todoForm">
+  <div class="w-50">
+    <label class="form-label">Task</label>
+    <input
+      type="text"
+      class="form-control"
+      formControlName="task"
+      [class.is-invalid]="
+        (todoForm.controls.task.touched || submitted) && todoForm.controls.task.invalid
+      "
+    />
+    <div
+      class="invalid-feedback"
+      *ngIf="
+        (todoForm.controls.task.touched || submitted) && todoForm.controls.task.errors?.['required']
+      "
+    >
+      Task is required.
+    </div>
+    <div
+      class="invalid-feedback"
+      *ngIf="
+        (todoForm.controls.task.touched || submitted) &&
+        todoForm.controls.task.errors?.['minlength']
+      "
+    >
+      Task must be at least 3 characters long.
+    </div>
+    <div
+      class="invalid-feedback"
+      *ngIf="
+        (todoForm.controls.task.touched || submitted) &&
+        todoForm.controls.task.errors?.['maxlength']
+      "
+    >
+      Task must be no more than 50 characters long.
+    </div>
+  </div>
+  <div class="w-50">
+    <label class="form-label">Description</label>
+    <textarea
+      class="form-control"
+      formControlName="des"
+      [class.is-invalid]="
+        (todoForm.controls.des.touched || submitted) && todoForm.controls.des.invalid
+      "
+    ></textarea>
+    <div
+      class="invalid-feedback"
+      *ngIf="
+        (todoForm.controls.des.touched || submitted) && todoForm.controls.des.errors?.['required']
+      "
+    >
+      Description is required.
+    </div>
+    <div
+      class="invalid-feedback"
+      *ngIf="
+        (todoForm.controls.des.touched || submitted) && todoForm.controls.des.errors?.['minlength']
+      "
+    >
+      Description must be at least 5 characters long.
+    </div>
+    <div
+      class="invalid-feedback"
+      *ngIf="
+        (todoForm.controls.des.touched || submitted) && todoForm.controls.des.errors?.['maxlength']
+      "
+    >
+      Description must be no more than 200 characters long.
+    </div>
+  </div>
+
+  <button class="btn btn-success mt-5" [disabled]="todoForm.invalid" (click)="onSubmit()">
+    Add Task
+  </button>
+</form>
